@@ -112,8 +112,10 @@ export const login = createAsyncThunk<
 
 export const logout = createAsyncThunk<void, void, { extra: AxiosInstance }>(
   'authorization/logout',
-  (_arg, { dispatch, extra: api }) => {
+  async (_arg, { dispatch, extra: api }) => {
+    const request = api.delete('/logout').catch(() => undefined);
     setAuthToken(api, null);
     dispatch(changeAuthorizationStatus('unauthorized'));
+    await request;
   },
 );
